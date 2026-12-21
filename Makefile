@@ -2,12 +2,13 @@ PANDOC		:= pandoc
 CHAPTERS	:= $(sort $(wildcard chapters/*.md))
 METADATA	:= metadata.yml
 OUTPUT		:= build
-PDF			:= $(OUTPUT)/computer-networks.pdf
+PDF			:= $(OUTPUT)/Computer\ Networks.pdf
 HTML		:= $(OUTPUT)/index.html
 COMMON		:= --metadata-file=$(METADATA) \
 			   --toc \
 			   --number-sections \
-			   --syntax-highlighting=breezedark
+			   --syntax-highlighting=breezedark \
+			   -f markdown+rebase_relative_paths
 
 .PHONY: all pdf html clean
 
