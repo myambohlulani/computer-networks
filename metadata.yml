@@ -1,0 +1,17 @@
+---
+title: "Computer Networks"
+subtitle: "0 to hero"
+author: "Hlulani Myambo"
+lang: en
+date: "2026"
+documentclass: book
+classoption:
+  - 11pt
+  - oneside
+colorlinks: true
+linkcolor: blue
+urlcolor: blue
+citecolor: blue
+mainfont: "DejaVu Serif"
+monofont: "DejaVu Sans Mono"
+---
