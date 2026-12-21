@@ -1,0 +1,64 @@
+/* Main page */
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: sans-serif;
+    line-height: 1.7;
+}
+
+/* Main content */
+main {
+    background-color: #1e1e1e;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #ffffff;
+}
+
+/* Links */
+a {
+    color: #80cbc4;
+}
+
+a:hover {
+    color: #b2dfdb;
+}
+
+/* Code blocks */
+pre {
+    background-color: #252526;
+    color: #d4d4d4;
+    border: 1px solid #3c3c3c;
+    padding: 1em;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+/* Inline code */
+:not(pre)>code {
+    background-color: #2d2d2d;
+    color: #ce9178;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #444;
+    padding: 8px;
+}
+
+th {
+    background-color: #2d2d2d;
+}
