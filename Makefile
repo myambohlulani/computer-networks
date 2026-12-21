@@ -2,7 +2,7 @@ PANDOC		:= pandoc
 CHAPTERS	:= $(sort $(wildcard chapters/*.md))
 METADATA	:= metadata.yml
 OUTPUT		:= build
-PDF			:= $(OUTPUT)/computer-networks.pdf
+PDF			:= $(OUTPUT)/Computer\ Networks.pdf
 HTML		:= $(OUTPUT)/index.html
 COMMON		:= --metadata-file=$(METADATA) \
 			   --toc \
