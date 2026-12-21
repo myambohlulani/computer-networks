@@ -7,7 +7,8 @@ HTML		:= $(OUTPUT)/index.html
 COMMON		:= --metadata-file=$(METADATA) \
 			   --toc \
 			   --number-sections \
-			   --syntax-highlighting=breezedark
+			   --syntax-highlighting=breezedark \
+			   -f markdown+rebase_relative_paths
 
 .PHONY: all pdf html clean
 
