@@ -9,3 +9,6 @@
 
 # OSI and TCP/IP Models
 {{styles/02-osi-and-tcp-or-ip-models.md}}
+
+# IP Addressing and Subnetting
+{{styles/3-IP-Addressing-and-subnetting.md}}
