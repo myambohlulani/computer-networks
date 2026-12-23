@@ -365,6 +365,73 @@ ip addr
 ```
 - Think of it like counting: after 32.0 comes 32.1, not 33.0. Why? Because the fourth octet is still available for host addresses in this /20 subnet. The third octet only increases when the fourth octet has completed its count.
 
+## Practical IP Addressing on Arch Linux
+### Network Interfaces
+- A network interface is a software-visible connection through which your computer communicates with a network.
+- A computer might have several interfaces:
+
+    1. Ethernet interface - wired network connection.
+
+    2. Wi-Fi interface - wireless network connection.
+
+    3. Loopback interface - internal communication within your own computer.
+
+    4. Virtual interfaces - created by VPNs, containers and virtual machines.
+
+A Linux machine might have these interfaces:
+
+|Interface|Job?|
+|:-------:|:--------------:|
+|lo|Loopback|
+|wlan0|Wi-Fi|
+|eth0|Ethernet|
+
+- Modern Linux systems commonly use predictable interface names, such as wlp2s0 and enp3s0.
+
+#### Loopback Interface
+- The loopback interface is a special virtual network interface that allows your computer to communicate with itself.
+- Its IPv4 address is always 127.0.0.1
+- Its IPv6 address is ::1
+- When an application connects to 127.0.0.1, it communicates with a service running on the same computer rather than sending traffic to another machine.
+- The loopback allows applications on your machine to communicate with other applications on the same machine.
+
+```bash
+ip link
+```
+- This command displays your network interfaces and their link-layer properties.
+- Suppose you execute it and get the following output:
+
+![example of ip link output](../assets/ip_link_terminal.png)
+
+**Walkthrough of the image:**
+
+|Interface|Purpose|Current state|
+|:-------:|:-----:|:-----------:|
+|lo|Loopback|UP|
+|enp3s0|Ethernet|DOWN|
+|wlp2s0|Wi-Fi|UP|
+|docker0|Docker virtual bridge|DOWN|
+
+- enp3s0 is the wired network interface.
+- NOTE: UP - The interface is administratively enabled and NO-CARRIER - It isn't detecting a physical network connection that's why its down.
+
+- wlps20 is the WI-FI.
+- NOTE: UP: Administratively enabled, LOWER_UP: The underlying wireless link is active and DORMANT: The interface is waiting for or subject to additional connection-state information.
+
+- docker0 is the docker bridge.
+- This is a virtual network bridge created by Docker and zIt allows containers to communicate through a virtual network.
+
+|State|Meaning|
+|:---:|:-----:|
+|UP|Interface is administratively enabled.|
+|LOWER_UP|Underlying link is operational.|
+|NO-CARRIER|No underlying connection/carrier detected.|
+|DOWN|Interface's operational state is down.|
+
+- **NOTE:** An interface can be administratively UP while its operational state is DOWN AND that's exactly what we see with enp3s0.
+
+### Finding Your IP
+
 ## Exercises
 1. What is the primary purpose of an IP address in computer networking?
 2. What is the main difference between an IP address and a MAC address?
